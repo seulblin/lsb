@@ -1,0 +1,302 @@
+@font-face {
+    font-family: 'SlowGothic';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-01@1.0/neurimboGothicRegular.woff2') format('woff2');
+    font-weight: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'DialogueSharingBody';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2502-1@1.0/DAEHWA_Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DialogueSharingBody';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2502-1@1.0/DAEHWA_Regula.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DialogueSharingBody';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2502-1@1.0/DAEHWA_Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+/* ===================== 기본 ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: default;
+}
+
+body {
+    min-width: 1400px;
+    font-family: 'Pretendard', sans-serif;
+    background-color: #f8f8f8;
+}
+
+/* ===================== 공통 article ===================== */
+.article {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+
+    /* 격자 배경 */
+    background-image: 
+        linear-gradient(#dfe6eb 1px, transparent 1px),
+        linear-gradient(90deg, #dfe6eb 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+.mainfont {font-family: 'SlowGothic';}
+/* ===================== article1 ===================== */
+#article1 .grid-wrap {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr 120px;
+}
+
+/* 상단 */
+#article1 .top {
+    display: flex;
+    justify-content: flex-start;
+    padding: 20px 60px;
+    color: #5b6cff;
+}
+
+/* 중앙 */
+#article1 .center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#article1 .center img {
+    width: 1200px;
+}
+.font {
+    font-family: 'DialogueSharingBody';
+    font-size: 18px;
+    font-weight: 400;
+}
+/* 하단 */
+#article1 .bottom {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 60px;
+}
+
+/* 연락처 공통 */
+.phone-box,
+.mail-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* 텍스트 */
+.phone,
+.mail {
+    background: #5b6cff;
+    color: white;
+    padding: 5px 22px 10px;
+    border-radius: 30px;
+    font-size: 30px;
+}
+
+/* 아이콘 */
+.icon {
+    width: 45px;
+    height: 45px;
+    background: #6cc04a;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ===================== article2 ~ 공통 ===================== */
+.grid-wrap2 {
+    display: grid;
+    grid-template-rows: 120px 1fr;
+    height: 100%;
+}
+
+/* 타이틀 */
+.grid-wrap2 .top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 60px;
+}
+
+.title {
+    font-size: 35px;
+    font-weight: 700;
+}
+
+/* 콘텐츠 영역 */
+.grid-wrap2 .box {
+    padding: 0px 60px 80px;
+}
+
+/* ===================== 세부 스타일 (article2 기준) ===================== */
+
+/* 왼쪽 텍스트 + 오른쪽 작업 프로세스 */
+.article .box {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+}
+.article .box.video {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+.article .box.video img { width: 100%;}
+.article .wr .video {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+.article .wr .video img { width: 100%;}
+/* 왼쪽 설명 */
+.article .box .wr {
+    width: 100%;
+    min-width: 1400px;
+    line-height: 1.6;
+    font-size: 15px;
+}
+.article .box .wr .gy {
+    color: #777;
+    padding-top: 50px;
+}
+.article .box .wr .title {
+    text-align: right;
+    padding: 0 0 50px;
+    color: #5b6cff;
+}
+.article .box .wr a {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 30px;
+    background: #6cc04a;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+/* 툴 아이콘 영역 */
+.tools {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    position: relative;
+}
+
+.tools img {
+    width: auto;
+}
+.badge {
+    position: absolute;
+    display: inline-block;
+    background: #6cc04a;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    left: 520px;
+    top: 50%;
+    margin-top: -20px;
+    animation: stretch 2s ease-in-out infinite;
+}
+
+/* 꼬리 */
+.badge::before {
+    content: "";
+    position: absolute;
+
+    left: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 0;
+    height: 0;
+
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 10px solid #6cc04a;
+}
+
+/* 핵심 애니메이션 */
+@keyframes stretch {
+    0%   { transform: scaleX(1); }
+    30%  { transform: scaleX(1.1); }
+    50%  { transform: scaleX(0.95); }
+    70%  { transform: scaleX(1.05); }
+    100% { transform: scaleX(1); }
+}
+/* 오른쪽 작업 프로세스 */
+.process {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+/* 아이콘 + 텍스트 */
+.process-item {
+   display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    justify-items: center;
+}
+.process-item span {
+    display: block;
+    font-size: 24px;
+    text-align: center;
+    font-weight: bold;
+    height: 30px;
+    margin-bottom: 10px;
+}
+.process-item p {
+    display: block;
+    font-size: 20px;
+    text-align: center;
+    line-height: 25px;
+}
+.process-item img {
+    width: 280px;
+    display: block;
+}
+
+/* 보라 박스 */
+.highlight-box {
+    background: #5b6cff;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    grid-column: span 1;
+    text-align: center;
+    font-size: 24px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    background: #5b6cff;
+    color: #fff;
+    font-size: 14px;
+}
