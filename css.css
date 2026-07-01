@@ -194,7 +194,13 @@ body {
     text-decoration: none;
     margin-bottom: 20px;
 }
-
+.article .box .wr a.btn {
+    font-size: 18px;
+    margin-top: 10px;
+}
+.article .box .wr a.btn:hover {
+    background: #5b6cff;
+}
 /* 툴 아이콘 영역 */
 .tools {
     display: flex;
