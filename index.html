@@ -4,9 +4,157 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css.css">
-    <title>그래픽 디자이너 이슬빈</title>
+    <title>Lee Seul Bin | Graphic Designer</title>
 </head>
 <script>
+    /* ==========================================
+   Circle Text
+========================================== */
+
+
+
+
+
+/* ==========================================
+   Scroll Animation
+========================================== */
+
+const observer = new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("show");
+
+        }
+
+    });
+
+},{
+    threshold:.2
+});
+
+document
+.querySelectorAll(".graphic-card,.motion-item")
+.forEach(item=>{
+
+    observer.observe(item);
+
+});
+
+
+/* ==========================================
+   Header Blur
+========================================== */
+
+const header = document.querySelector("header");
+
+window.addEventListener("scroll",()=>{
+
+    if(window.scrollY>40){
+
+        header.style.background="rgba(255,255,255,.8)";
+        header.style.boxShadow="0 5px 25px rgba(0,0,0,.05)";
+
+    }
+
+    else{
+
+        header.style.background="rgba(255,255,255,.55)";
+        header.style.boxShadow="none";
+
+    }
+
+});
+
+
+/* ==========================================
+   Smooth Anchor
+========================================== */
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+
+    anchor.addEventListener("click",function(e){
+
+        e.preventDefault();
+
+        const target=document.querySelector(this.getAttribute("href"));
+
+        if(target){
+
+            target.scrollIntoView({
+
+                behavior:"smooth"
+
+            });
+
+        }
+
+    });
+
+});
+
+
+/* ==========================================
+   Graphic Hover
+========================================== */
+
+document.querySelectorAll(".graphic-card").forEach(card=>{
+
+    card.addEventListener("mousemove",(e)=>{
+
+        const rect=card.getBoundingClientRect();
+
+        const x=e.clientX-rect.left;
+
+        const y=e.clientY-rect.top;
+
+        const rotateY=(x-rect.width/2)/25;
+
+        const rotateX=-(y-rect.height/2)/25;
+
+        card.style.transform=
+        `perspective(900px)
+        rotateX(${rotateX}deg)
+        rotateY(${rotateY}deg)
+        translateY(-10px)`;
+
+    });
+
+    card.addEventListener("mouseleave",()=>{
+
+        card.style.transform="perspective(900px) rotateX(0) rotateY(0)";
+
+    });
+
+});
+
+
+/* ==========================================
+   Motion Hover
+========================================== */
+
+document.querySelectorAll(".motion-item").forEach(item=>{
+
+    item.addEventListener("mouseenter",()=>{
+
+        item.style.transition=".35s";
+
+    });
+
+});
+
+
+/* ==========================================
+   Page Load
+========================================== */
+
+window.addEventListener("load",()=>{
+
+    document.body.classList.add("loaded");
+
+});
 function isPC() {
   const userAgent = navigator.userAgent.toLowerCase();
   return !/mobile|android|iphone|ipad/.test(userAgent);
@@ -23,176 +171,422 @@ checkScreen();
 
 // 리사이즈 대응 (옵션)
 window.addEventListener("resize", checkScreen);
+
+
 </script>
 <body>
-    <div class="main">
-        <div id="article1" class="article">
-             <div class="grid-wrap">
+    <header>
 
-        <!-- 상단 연락처 -->
-                <div class="top">
-                    <div class="phone-box">
-                        <span class="phone mainfont">01092134815</span>
-                        <div class="icon phone-icon">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M6.6 10.8c1.4 2.7 3.9 5.2 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.2-.3 1 .3 2 .5 3 .5.7 0 1.2.5 1.2 1.2V21c0 .7-.5 1.2-1.2 1.2C10.3 22.2 1.8 13.7 1.8 3.2 1.8 2.5 2.3 2 3 2h3.4c.7 0 1.2.5 1.2 1.2 0 1 .2 2 .5 3 .1.4 0 .9-.3 1.2l-2.2 2.4z"/>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
+    <div class="top-bar">
 
-                <!-- 중앙 메인 이미지 -->
-                <div class="center">
-                    <img src="img/main.png" alt="메인 이미지">
-                </div>
-
-                <!-- 하단 메일 -->
-                <div class="bottom">
-                    <div class="mail-box">
-                        <div class="icon mail-icon">
-                           <svg viewBox="0 0 24 24" width="24" height="24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                             <path d="M2 5c0-1.1.9-2 2-2h16c1.1 0 2 .9 2 2v.5l-10 6.5L2 5.5V5zm0 3.2 9.4 6.1c.4.3.9.3 1.2 0L22 8.2V19c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V8.2z"/>
-                            </svg>
-                        </div>
-                        <span class="mail mainfont">subinge94@gmail.com</span>                        
-                    </div>
-                </div>
-
-            </div>
+        <div class="name">
+            이 슬 빈
         </div>
-        <div id="article2" class="article grid-wrap2">
-            <h2 class="title mainfont top">그래픽디자이너 이슬빈</h2>
-            <div class="box">
-                <div class="wr">
-                    <div class="me font">
-                        디자인을 하면서 다양한 작업을 해왔고,<br>
-                        3D는 처음엔 단순한 호기심으로 시작했지만<br>
-                        하다 보니 가장 재미있고, 더 해보고 싶은 분야가 되었습니다.<br><br>
 
-                        그래픽 디자인을 하면서, 표현 방식이 2D에서 3D로 자연스럽게 확장되었습니다.
-                    </div>
-                    <div class="tools">
-                        <img src="img/icon.png"><span class="badge">주요 스킬</span>
-                    </div>
-                </div>
-                <div class="wr">
-                    <h2 class="title mainfont">이렇게 작업해요!</h2>
-                    <div class="process">
-                        <div class="process-item">
-                            <span class="font">상상하기</span>
-                            <p class="font">아이디어와 전체적인<br>
-                              작업 방향을 설정합니다.</p>
-                              <img src="img/1.png">
-                        </div>
-                        <div class="process-item">
-                            <span class="font">스케치</span>
-                            <p class="font">구도와 구성 요소를<br>
-                            빠르게 시각화합니다.</p>
-                            <img src="img/2.png">
-                        </div>
-                        <div class="process-item">
-                            <span class="font">모델링</span>
-                            <p class="font">오브젝트의 형태와 <br>
-                            구조를 3D로 구현합니다.</p>
-                            <img src="img/3.png">
-                        </div>
-                        <div class="process-item">
-                            <span class="font">리깅 · 메테리얼 적용</span>
-                            <p class="font">움직임을 위한 구조를 <br>
-                            설정하고 재질을 입힙니다.</p>
-                            <img src="img/4.png">
-                        </div>
-                        <div class="process-item">
-                            <span class="font">애니메이션 설정</span>
-                            <p class="font">오브젝트와 카메라에 <br>
-                            움직임을 부여합니다.</p>
-                            <img src="img/5.png">
-                        </div>
-                        <div class="process-item">
-                            <span class="font">렌더링</span>
-                            <p class="font">최종 결과물을 이미지 또는<br>
-                            영상으로 출력합니다.</p>
-                            <img src="img/6.png">
-                        </div>
-                        <div class="process-item">
-                            <span class="font">AE 후보정</span>
-                            <p class="font">색보정과 각종이펙트로<br>
-                            완성도를 높입니다.</p>
-                            <img src="img/7.png">
-                        </div>
-                        <div class="highlight-box font">
-                            나뭇잎, 풀, 돌·나무 질감 등의 <br>
-                            텍스처는 Procreate로 <br>
-                            직접 제작하고, <br>
-                            전반적인 작업은 <br>
-                            Blender를 중심으로 <br>
-                            진행합니다.
-                        </div>
-                    </div>
-                    <div class="font gy">
-                        총 5년 7개월간 웹디자인 및 웹퍼블리싱을 중심으로 다양한 프로젝트를 수행해왔습니다. <br>
-                        초기에는 웹·그래픽 디자인과 퍼블리싱 전반을 경험하며 기초를 다졌고,
-                        이후 퍼블리셔로서 UI 구조 설계와 사용자 경험 개선에 집중해왔습니다. <br>
-                        최근에는 시각적 표현의 확장을 위해 영상 및 3D 작업 역량을 병행하며 디자인의 완성도를 높이고 있습니다.<br>
-                        #html #css #javascript #jquery #git<br>
-                        <a href="uiux/page.html" class="btn">uiux 보러가기</a>
-                    </div>
-                </div>
-            </div>
+        <div class="line"></div>
+
+        <div class="email">
+            subinge94@gmail.com
         </div>
-        <div id="article5" class="article grid-wrap2">
-            <h2 class="title mainfont top">그래픽디자인</h2>
-            <div class="box video">
-                <div><img src="img/BLANC Hydrating 클렌징 폼.jpg"></div>
-                <div><img src="img/밀리의서재.jpg"></div>
-                <div><img src="img/화장품-포스터.jpg"></div>
-                <div><img src="img/화장품-포스터2.jpg"></div>
-                <div><img src="img/선풍기.jpg"></div>
-                <div><img src="img/CI_gridline-01.jpg"></div>
-                <div><img src="img/CI_gridline-02.jpg"></div>
-            </div>
-        </div>
-        <div id="article3" class="article grid-wrap2">
-            <h2 class="title mainfont top">3D 모션그래픽</h2>
-            <div class="box video">
-                <div>
-                    <video src="video/a_1.mp4" width="100%" controls></video>
-                </div>
-                <div>
-                    <video src="video/04.mp4" width="100%" controls></video>
-                </div>
-                <div><video src="video/3.mp4" width="100%" controls></video></div>
-                <div><video src="video/5.mp4" width="100%" controls></video></div>
-                <div><video src="video/a.mp4" width="100%" controls></video></div>
-                <div><video src="video/cake.mp4" width="100%" controls></video></div>
-                <div><video src="video/can.mp4" width="100%" controls></video></div>
-                <div><video src="video/Coke.mp4" width="100%" controls></video></div>
-                <div><video src="video/digi.mp4" width="100%" controls></video></div>
-                <div><video src="video/kiki.mp4" width="100%" controls></video></div>
-                <div><video src="video/lala.mp4" width="100%" controls></video></div>
-                <div><video src="video/miffy.mp4" width="100%" controls></video></div>
-                <div><video src="video/ship.mp4" width="100%" controls></video></div>
-                <div><video src="video/Tint.mp4" width="100%" controls></video></div>
-                <div><video src="video/시모나다.mp4" width="100%" controls></video></div>
-                <div><video src="video/지브리캐릭터.mp4" width="100%" controls></video></div>
-                <div><video src="video/카드캡터체리_Final.mp4" width="100%" controls></video></div> 
-                <div><video src="video/상점.mp4" width="100%" controls></video></div>
-                <div><video src="video/앨리자베스.mp4" width="100%" controls></video></div>
-                <div><video src="video/ORDER.mp4" width="100%" controls></video></div>
-                <div><video src="video/죽음의 관하여_북트레일러.mp4" width="100%" controls></video></div>
-            </div>
-        </div>
+
     </div>
-    <div id="article4" class="article grid-wrap2">
-            <h2 class="title mainfont top">3D 모델링</h2>
-            <div class="box video">
-                <div><img src="img/diary0001.png"></div>
-                <div><img src="img/miffy_coffee0001.png"></div>
-                <div><img src="img/전화기.png"></div>
-                <div><img src="img/c.png"></div>
+
+</header>
+<!-- ================= HERO ================= -->
+<main>
+    <section class="hero">
+        <div class="hero-left">
+            <h1>Graphic Designer</h1>
+            <p class="tag">안녕하세요😊<br>
+                #web design #character design</p>
+        </div>
+        <div class="hero-right">
+            <div class="program">
+                <img src="img/blender.jpg" alt="blender">
+                <img src="img/c4d.jpg" alt="c4d">
+                <img src="img/photoshop.png" alt="photoshop">
+                <img src="img/illustrator.png" alt="illustrator">
+                <img src="img/aftereffects.png" alt="after effects">
             </div>
         </div>
+        <div class="circle-area">
+            <div class="circle-text" id="circleText">
+            </div>
+        </div>
+        <div class="scroll-down">
+            <span>SCROLL</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+    <!-- ================= DRAWING ================= -->
+
+    <section class="drawing">
+
+        <div class="section-title">
+
+            <div class="title-left">
+
+                <h2>Drawing</h2>
+
+                <p>
+                    캐릭터와 배경을 조화롭게 구성하여 감성과 스토리를 전달하는 드로잉 작업입니다.<br>
+                    다양한 스타일을 탐구하며 표현의 폭을 넓혀가고 있습니다.
+                </p>
+
+            </div>
+            <div class="title-right">
+            <a href="https://creators.ogq.me/share/sticker/62be53dfd3312" target="_blank" class="link-btn">
+                네이버OGQ 스티커
+                <span>↗</span>
+            </a>
+            <a href="https://www.instagram.com/gu_on0.0/" target="_blank" class="link-btn">
+                인스타그램
+                <span>↗</span>
+            </a>
+            </div>
+            
+
+        </div>
+
+        <div class="drawing-grid">
+
+            <img src="img/illust02.jpg">
+            <img src="img/illust03.jpg">
+            <img src="img/illust04.jpg">
+            <img src="img/illust05.jpg">
+            <img src="img/illust06.jpg">
+            <img src="img/illust07.jpg">
+            <img src="img/illust08.jpg">
+            <img src="img/illust09.jpg">
+            <img src="img/illust10.jpg">
+            <img src="img/illust11.jpg">
+            <img src="img/illust18.jpg">
+            <img src="img/illust19.jpg">
+            <img src="img/illust20.jpg">
+            <img src="img/illust22.jpg">
+            <img src="img/illust23.jpg">
+            <img src="img/illust24.jpg">
+
+        </div>
+
+       
+    </section>
+    <!-- ================= GRAPHIC DESIGN ================= -->
+
+    <section class="graphic section">
+
+        <div class="section-title">
+
+            <div class="title-left">
+
+                <h2>Graphic Design</h2>
+
+                <p>
+                    3D 그래픽, AI 활용 디자인, 상세페이지 등 다양한 시각 콘텐츠를
+                    기획하고 제작했습니다.
+                    새로운 기술을 적극적으로 활용하여 아이디어를
+                    효과적인 비주얼로 구현합니다.
+                </p>
+
+            </div>
+        </div>
+
+<script>document.addEventListener("DOMContentLoaded", () => {
+
+    const popup = document.getElementById("popup");
+    const popupImage = document.getElementById("popupImage");
+    const popupTitle = document.getElementById("popupTitle");
+    const popupDesc = document.getElementById("popupDesc");
+
+    document.querySelectorAll(".graphic-card").forEach(card => {
+
+        card.addEventListener("click", () => {
+
+            popup.classList.add("active");
+
+            popupImage.src = card.dataset.img;
+            popupTitle.textContent = card.dataset.title;
+            popupDesc.textContent = card.dataset.desc;
+
+        });
+
+    });
+
+    document.querySelector(".close-btn").addEventListener("click", () => {
+        popup.classList.remove("active");
+    });
+
+    document.querySelector(".popup-bg").addEventListener("click", () => {
+        popup.classList.remove("active");
+    });
+
+});
+</script>
+        <div class="graphic-grid">
+
+            <div class="graphic-card" data-img="img/화장품-포스터.jpg" data-title="화장품 포스터" 
+            data-desc="화장품의 안전한 성분과 신뢰성을 직관적으로 전달하기 위해 제작한 광고 비주얼입니다. 연구원 미니어처를 활용하여 제품의 성분을 세밀하게 검증하는 장면을 연출했고, 자연적인 배경과 그린 컬러를 사용해 깨끗하고 건강한 브랜드 이미지를 표현했습니다.">
+                <img src="img/화장품-포스터.jpg" alt="Graphic Design 01">
+                <div class="overlay">
+                    <h3>화장품 포스터</h3>
+                    <span>광고 콘셉트 기획, Firefly, Photoshop, 색감 및 라이팅 보정</span>
+                </div>
+            </div>
+
+            <article class="graphic-card" data-img="img/화장품-포스터2.jpg" data-title="화장품 포스터" data-desc="화장품의 정교한 보습 기술을 시각적으로 표현한 광고 포스터입니다. 연구원 미니어처와 실험 장비를 활용하여 제품의 보습 성분을 정밀하게 설계하고 연구하는 모습을 연출했으며, 수분이 피부에 전달되는 이미지를 감성적으로 표현했습니다.">
+                <img src="img/화장품-포스터2.jpg">
+                <div class="overlay">
+                    <h3>화장품 포스터</h3>
+                    <span>광고 콘셉트 기획, Firefly, Photoshop, 색감 및 라이팅 보정</span>
+                </div>
+            </article>
+
+            <article class="graphic-card" data-img="img/선풍기.jpg" data-title="레트로 선풍기" data-desc="레트로 선풍기를 현대적인 감성으로 재해석한 광고 포스터입니다. 여름의 향수를 떠올리게 하는 컬러와 레이아웃을 적용하여, 제품 자체가 하나의 라이프스타일 오브제로 보일 수 있도록 디자인했습니다.">
+                <img src="img/선풍기.jpg">
+                <div class="overlay">
+                    <h3>레트로 선풍기</h3>
+                    <span>제품 콘셉트 기획, Firefly, Photoshop, 그래픽 요소 제작 및 합성</span>
+                </div>
+            </article>
+
+            <article class="graphic-card" data-img="img/밀리의서재.jpg" data-title="밀리의서재 오디오북 헤드폰" data-desc="오디오북 서비스를 직관적으로 전달하기 위해 제작한 상세페이지입니다. 쌓여 있는 책에 헤드폰을 착용시킨 비주얼을 중심으로, 독서와 오디오 콘텐츠가 자연스럽게 연결되는 콘셉트를 표현했습니다. 제품이나 기능 설명 대신 하나의 핵심 이미지만으로 서비스의 특징을 이해할 수 있도록 기획했습니다.">
+                <img src="img/밀리의서재.jpg">
+                <div class="overlay">
+                    <h3>밀리의서재 오디오헤드폰 상세페이지</h3>
+                    <span>상세페이지 콘셉트 기획, Firefly, Photoshop, 레이아웃 구성, 타이포그래피 및 그래픽 디자인</span>
+                </div>
+            </article>
+
+            <article class="graphic-card" data-img="img/BLANC Hydrating 클렌징 폼.jpg" data-title="클렌징폼 상세페이지" data-desc="용자의 클렌징 경험을 더욱 편리하고 직관적으로 전달하는 포밍클렌저 상세페이지를 제작했습니다.
+제품의 부드러운 거품 텍스처와 산뜻한 사용감을 시각적으로 표현하기 위해 깨끗하고 청량한 무드의 디자인을 구성했습니다.
+
+제품의 핵심 특징인 풍성한 거품, 간편한 사용성, 순한 세정력을 강조하기 위해 제품 연출 이미지와 그래픽 요소를 조화롭게 배치했으며, 소비자가 제품의 장점을 한눈에 이해할 수 있도록 정보 흐름을 설계했습니다.
+
+제품 이미지 제작 및 보정 작업을 통해 브랜드 콘셉트에 맞는 비주얼을 완성하고, 상세페이지 전체의 톤앤매너를 통일하여 구매 경험을 높이는 디자인을 목표로 제작했습니다.">
+                <img src="img/BLANC Hydrating 클렌징 폼.jpg">
+                <div class="overlay">
+                    <h3>클렌징폼 상세페이지</h3>
+                    <span>상세페이지 콘셉트 기획, Firefly, Photoshop, 레이아웃 구성, 타이포그래피 및 그래픽 디자인</span>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+    <!-- ================= MOTION ================= -->
+
+    <section class="motion section">
+        <div class="section-title">
+            <div class="title-left">
+                <h2>Motion Graphic</h2>
+                <p>
+                    Blender와 After Effects를 활용하여 3D 모션그래픽을 제작했습니다. 
+모델링부터 애니메이션, 최종 합성까지 전 과정을 수행하며 자연스럽고 완성도 높은 결과물을 구현했습니다.
+                </p>
+            </div>
+            
+            <a href="https://www.youtube.com/@%EA%B7%B8%EC%98%A8-i4z" target="_blank" class="link-btn">
+                유튜브
+                <span>↗</span>
+            </a>
+        </div>
+
+        <div class="motion-grid">
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/04.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>캐릭터 모션</h3>
+                    <span>Blender, Aftereffects</span>
+                </div>
+            </a>
+
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/a_1.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>지브리풍경, 캐릭터 모션</h3>
+                    <span>Blender, After effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/can.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>오이오차 모션포스터</h3>
+                    <span>Blender, Adobe Photoshop, After effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/s.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>레트로 인형광고 모션</h3>
+                    <span>Blender, After effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/Tint.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>페리페라 틴트 모션</h3>
+                    <span>Blender, After effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/a.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>요술봉 선&악 반전 모션</h3>
+                    <span>Blender, After effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/miffy.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>미피의 뱃놀이 캐릭터 모션</h3>
+                    <span>Blender, After effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/5.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>헌터헌터 캐릭터 모션</h3>
+                    <span>Blender, After effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/kiki.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>마녀배달부 키키 캐릭터 모션</h3>
+                    <span>Blender, After effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/앨리자베스.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>은혼 엘리자베스 캐릭터 모션</h3>
+                    <span>Blender, After effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/상점.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>사카모토데이즈 상점 모션그래픽</h3>
+                    <span>Blender, After effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/시모나다.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>시모나다역 애니메이션</h3>
+                    <span>Blender, After Effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/ORDER.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>사카모토데이즈 order 무기 모션</h3>
+                    <span>Blender, Adobe Photoshop, After Effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/digi.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>디지몬 어드벤처 모션그래픽</h3>
+                    <span>Blender, Adobe Illust, After Effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/지브리캐릭터.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>지브리 캐릭터 모션그래픽</h3>
+                    <span>Cinema4d, After Effects</span>
+                </div>
+            </a>
+            <a class="motion-item">
+                <video autoplay muted loop playsinline>
+                    <source src="video/lala.mp4" type="video/mp4">
+                </video>
+                <div class="motion-info">
+                    <h3>메이플스토리 라라 정령 애니메이션</h3>
+                    <span>Blender, After Effects</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+<div class="popup" id="popup">
+
+    <div class="popup-bg"></div>
+
+    <div class="popup-content">
+
+        <button class="close-btn">&times;</button>
+
+        <div class="popup-img"><img id="popupImage"></div>
+
+        <div class="popup-text">
+
+            <h2 id="popupTitle"></h2>
+
+            <p id="popupDesc"></p>
+
+        </div>
+
     </div>
-    <footer>© 2026 Lee Seulbin. All rights reserved.</footer>
+
+</div>
+
+    <!-- ================= CONTACT ================= -->
+
+    <section class="contact">
+        <div class="contact-inner">
+            <h2>Let's Create<br>
+                Something Together</h2>
+
+            <div class="contact-links">
+                <a href="mailto:subinge94@gmail.com">E-mail</a>
+                <a href="https://www.youtube.com/@%EA%B7%B8%EC%98%A8-i4z" target="_blank">Youtube</a>
+                <a href="https://www.instagram.com/gu_on0.0/" target="_blank">Instagram</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+
+
+<footer>
+    <div class="footer-inner">
+        <p> © 2026 Lee Seul Bin Portfolio.</p>
+        <span> Designed & Developed by Lee Seul Bin</span>
+    </div>
+</footer>
+</main>
+
 </body>
 </html>
