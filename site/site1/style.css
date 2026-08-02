@@ -1,0 +1,425 @@
+   @import url('https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css');
+   :root {
+      --primary-blue: #f57723;
+      --light-blue-bg: #eef3fe;
+      --text-dark: #1a1a1a;
+      --text-muted: #666666;
+      --white: #ffffff;
+      --radius: 16px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Mona12','Pretendard';
+    }
+
+    body {
+      background-color: #daddbb; /* 외각 데모용 파란 배경 */
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      padding: 40px 0;
+    }
+
+    /* 메인 컨테이너 (화면 중앙 정렬) */
+    .app-container {
+      width: 100%;
+      max-width: 900px;
+      background-color: var(--white);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      position: relative;
+      border-radius: 30px;
+    }
+
+    /* ==========================================
+       2. Floating Elements (배경에 떠다니는 빵 효과)
+       ========================================== */
+    .floating-item {
+      position: absolute;
+      font-size: 2.5rem;
+      user-select: none;
+      pointer-events: none;
+      z-index: 10;
+      animation: float 6s ease-in-out infinite;
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15));
+    }
+
+    .float-1 { top: 5%; left: -20px; animation-delay: 0s; }
+    .float-2 { top: 25%; right: -20px; animation-delay: 1.5s; }
+    .float-3 { top: 60%; left: -15px; animation-delay: 3s; }
+    .float-4 { top: 80%; right: -10px; animation-delay: 4.5s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(8deg); }
+    }
+
+    /* ==========================================
+       3. Header & Hero Section
+       ========================================== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 40px;
+      background-color: var(--white);
+      border-radius: 30px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      margin-left: 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    nav a:hover {
+      color: var(--primary-blue);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 20px 40px 60px;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      color: var(--primary-blue);
+      margin-bottom: 24px;
+      word-break: keep-all;
+    }
+
+    .discount-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--light-blue-bg);
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+    }
+
+    .discount-badge .percent {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+    }
+
+    .discount-badge .desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--primary-blue);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      background-color: #1a41cc;
+      transform: translateY(-2px);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: var(--radius);
+    }
+
+    /* ==========================================
+       4. Story Section
+       ========================================== */
+    .story-section {
+      padding: 60px 40px;
+      background-color: #fafafa;
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .story-image img {
+      width: 100%;
+      border-radius: var(--radius);
+      object-fit: cover;
+    }
+
+    .story-text h2 {
+      font-size: 1.5rem;
+      color: var(--primary-blue);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .story-text p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================
+       5. Product Carousel (Blue Cards)
+       ========================================== */
+    .products-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Pretendard', -apple-system, sans-serif;
+}
+
+.products-section h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2b2b2b;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+/* 슬라이더 전체 감싸는 래퍼 */
+.slider-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* 슬라이더 뷰포트 (숨김 영역 처리) */
+.slider-container {
+  overflow: hidden;
+  width: 100%;
+  padding: 10px 0; /* 호버 시 그림자 잘림 방지 */
+}
+
+/* 움직이는 카드 트랙 */
+.product-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 한 화면에 3개씩 보이도록 비율 계산 (Gap 20px * 2개 = 40px 차감) */
+.product-card {
+  flex: 0 0 calc((100% - 40px) / 3);
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px 16px;
+  border: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.product-card .emoji {
+  font-size: 3.2rem;
+  margin-bottom: 12px;
+}
+
+.product-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 8px 0;
+}
+
+.product-card .price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #e06d53;
+  margin-bottom: 16px;
+}
+
+.product-card .btn-sm {
+  width: 100%;
+  padding: 10px 0;
+  background-color: #2b2b2b;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.product-card .btn-sm:hover {
+  background-color: #444444;
+}
+
+/* 컨트롤 버튼 스타일 */
+.slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 1px solid #e2e2e2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.slide-btn:hover {
+  background-color: #f8f8f8;
+  border-color: #ccc;
+}
+
+.slide-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.prev-btn { left: -20px; }
+.next-btn { right: -20px; }
+
+/* 모바일/태블릿 반응형 */
+@media (max-width: 768px) {
+  .product-card {
+    flex: 0 0 calc((100% - 20px) / 2); /* 2개씩 노출 */
+  }
+}
+
+@media (max-width: 480px) {
+  .product-card {
+    flex: 0 0 100%; /* 1개씩 노출 */
+  }
+}
+    /* ==========================================
+       6. Interactive Quiz Banner
+       ========================================== */
+    .quiz-banner {
+      margin: 60px 40px;
+      background-color: var(--primary-blue);
+      color: var(--white);
+      padding: 40px;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .quiz-banner h2 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .quiz-banner p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 24px;
+    }
+
+    .btn-light {
+      background-color: var(--white);
+      color: var(--primary-blue);
+      padding: 12px 28px;
+      border-radius: 30px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-light:hover {
+      background-color: var(--light-blue-bg);
+    }
+
+    /* ==========================================
+       7. Location & Footer
+       ========================================== */
+    .location-section {
+      padding: 0 40px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .map-box {
+      background-color: var(--light-blue-bg);
+      border-radius: var(--radius);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+      color: var(--primary-blue);
+      font-weight: 600;
+    }
+
+    .store-list h3 {
+      color: var(--primary-blue);
+      margin-bottom: 16px;
+    }
+
+    .store-list ul {
+      list-style: none;
+    }
+
+    .store-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      background-color: var(--primary-blue);
+      color: var(--white);
+      padding: 40px;
+      text-align: center;
+      border-radius: 0px 0 30px 30px;
+    }
+
+    footer .brand-large {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero, .story-section, .location-section {
+        grid-template-columns: 1fr;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }

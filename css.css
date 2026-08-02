@@ -212,7 +212,7 @@ header{
 
 .hero-left{
 
-    width:560px;
+    width:auto;
 
 }
 
@@ -230,7 +230,7 @@ header{
 
 .tag{
 
-    margin-top:10px;
+    margin-top:30px;
 
     color:#000000;
 
@@ -240,7 +240,16 @@ header{
 
 }
 
-
+.uiux-area a {
+    display: inline-block;
+    padding: 10px 30px;
+    background: #fff;
+    border: 1px solid #6882df;
+    color: #000;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 21px;
+}
 /* ===========================
    PROGRAM ICON
 =========================== */

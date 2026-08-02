@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>메이플월드 잡화상점</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+  const track = document.getElementById('productTrack');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const originalCards = Array.from(track.children);
+  const totalOriginals = originalCards.length;
+
+  let isTransitioning = false;
+  let currentIndex = 0;
+
+  // 1. 무한 루프를 위한 클론(복제본) 생성 및 배치
+  function setupClones() {
+    track.innerHTML = ''; // 기존 트랙 비우기
+    
+    // 앞뒤로 원본 전체를 복제하여 배치 (자연스러운 연결을 위함)
+    const frontClones = originalCards.map(card => card.cloneNode(true));
+    const backClones = originalCards.map(card => card.cloneNode(true));
+
+    // [앞쪽 복제본] -> [원본 카드들] -> [뒤쪽 복제본] 순서로 배치
+    frontClones.forEach(clone => track.appendChild(clone));
+    originalCards.forEach(card => track.appendChild(card));
+    backClones.forEach(clone => track.appendChild(clone));
+
+    // 실제 원본 시작 위치(복제본 갯수만큼 뒤)로 인덱스 설정
+    currentIndex = totalOriginals;
+    setTrackPosition(false); // 애니메이션 없이 초기 위치 설정
+  }
+
+  // 2. 트랙 위치 이동 함수
+  function setTrackPosition(animated = true) {
+    const cardWidth = track.children[0].offsetWidth;
+    const gap = 20; // CSS의 gap 값
+    const moveAmount = (cardWidth + gap) * currentIndex;
+
+    if (animated) {
+      track.style.transition = 'transform 0.4s cubic-bezier(0.25, 1, 0.5, 1)';
+      isTransitioning = true;
+    } else {
+      track.style.transition = 'none'; // 순간이동 시 애니메이션 끔
+    }
+
+    track.style.transform = `translateX(-${moveAmount}px)`;
+  }
+
+  // 3. 무한 루프 순간이동 제어 (애니메이션이 끝난 후 실행)
+  track.addEventListener('transitionend', () => {
+    isTransitioning = false;
+
+    // 오른쪽 끝(뒤쪽 복제본)까지 갔을 때 -> 실제 원본 위치로 몰래 순간이동
+    if (currentIndex >= totalOriginals * 2) {
+      currentIndex -= totalOriginals;
+      setTrackPosition(false);
+    }
+    
+    // 왼쪽 끝(앞쪽 복제본)까지 갔을 때 -> 실제 원본 위치로 몰래 순간이동
+    if (currentIndex < totalOriginals) {
+      currentIndex += totalOriginals;
+      setTrackPosition(false);
+    }
+  });
+
+  // 4. 버튼 클릭 이벤트
+  nextBtn.addEventListener('click', () => {
+    if (isTransitioning) return; // 연속 클릭으로 인한 꼬임 방지
+    currentIndex += 1;
+    setTrackPosition(true);
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (isTransitioning) return;
+    currentIndex -= 1;
+    setTrackPosition(true);
+  });
+
+  // 5. 창 크기 조절 시 위치 재계산
+  window.addEventListener('resize', () => {
+    setTrackPosition(false);
+  });
+
+  // 초기화 실행
+  setupClones();
+});
+</script>
+<body>
+
+  <div class="app-container">
+    <!-- Floating Graphic Assets -->
+    <div class="floating-item float-1">💊</div>
+    <div class="floating-item float-2">🥐</div>
+    <div class="floating-item float-3">🍔</div>
+    <div class="floating-item float-4">🍙</div>
+
+    <!-- Header -->
+    <header>
+      <div class="logo">헤네시스 지점</div>
+      <nav>
+        <a href="#about">소개</a>
+        <a href="#menu">메뉴</a>
+        <a href="#location">매장안내</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>따뜻한 휴식과<br>완벽한 준비</h1>
+        <div class="discount-badge">
+          <span class="percent">20%</span>
+          <span class="desc">초보 모험가 16시 이후!<br>타임 세일 진행</span>
+        </div>
+        <br>
+        <button class="btn-primary" onclick="scrollToMenu()">메뉴 보기 →</button>
+      </div>
+      <div class="hero-image">
+        <img src="maple.gif" alt="헤네시스 잡화상점">
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section" id="about">
+      <div class="story-image">
+        <img src="maple.jpeg" alt="헤네시스">
+      </div>
+      <div class="story-text">
+        <h2>어서 오세요, <br>오늘도 모험가를 기다립니다.</h2>
+        <p>
+          긴 여행을 떠나기 전에 필요한 물건은 모두 준비되셨나요?<br>
+          회복 포션부터 다양한 잡화까지, 언제든 편하게 둘러보세요.
+          오랜 시간 헤네시스를 지켜온 작은 잡화상점.<br>
+        새로운 여행을 떠나는 당신에게 꼭 필요한 물건과 따뜻한 인사를 전합니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="menu">
+  <h2>시그니처 메뉴</h2>
+  
+  <div class="slider-wrapper">
+    <!-- 이전/다음 컨트롤 버튼 -->
+    <button class="slide-btn prev-btn" id="prevBtn" aria-label="이전 메뉴">&lang;</button>
+    
+    <div class="slider-container">
+      <div class="product-track" id="productTrack">
+        <!-- 1번 카드 -->
+        <div class="product-card">
+          <span class="emoji"><img src="https://i.namu.wiki/i/E8bAY4YyYX3q3uVbHUJaltiP7SkB2Lktpt2uRfqYTa1YHaURKraIrKX4_wNlJxe32iqMjRWyYFGYSize2Au0zg.webp" alt=""></span>
+          <h3>사과</h3>
+          <div class="price">3 메소</div>
+          <button class="btn-sm" onclick="addToCart('사과')">담기</button>
+        </div>
+        <!-- 2번 카드 -->
+        <div class="product-card">
+          <span class="emoji"><img src="https://i.namu.wiki/i/I-A-HwSRE1BS_KnXoOJQ2VdFfKRuWSfsV3ZKbkIoihGz__Of5kFpWrxsYkgeeHCo171kKUfw4fHJUH-R7qdc3w.png" alt=""></span>
+          <h3>빨간 포션</h3>
+          <div class="price">5 메소</div>
+          <button class="btn-sm" onclick="addToCart('빨간 포션')">담기</button>
+        </div>
+        <!-- 3번 카드 -->
+        <div class="product-card">
+          <span class="emoji"><img src="https://i.namu.wiki/i/kaV-9rz-uHk39sWDuluz5eBzyL9n4qZstvUT4BDSTONGx7O30bcco5bfFxPQcAqtrOdY6aGeWkJHV2zrah7Psw.png" alt=""></span>
+          <h3>주황 포션</h3>
+          <div class="price">48 메소</div>
+          <button class="btn-sm" onclick="addToCart('주황 포션')">담기</button>
+        </div>
+        <!-- 4번 카드 -->
+        <div class="product-card">
+          <span class="emoji"><img src="https://i.namu.wiki/i/ayGV02k2Q3ByGV99wMKZ7R5QesNd0XE1D0WNzGPyTwdlElM2GZ330deJzjVucUDL5voiYIUh0pTeOrx-9YilpA.png" alt=""></span>
+          <h3>파란 포션</h3>
+          <div class="price">20 메소</div>
+          <button class="btn-sm" onclick="addToCart('파란 포션')">담기</button>
+        </div>
+        <!-- 5번 카드 -->
+        <div class="product-card">
+          <span class="emoji"><img src="https://i.namu.wiki/i/mxl29t36-ZRW-RPaB0Mw9WW7K7vCn0gYAVL7IODhionLk_hcvyXAa-eKuLQragwp8Qqtl9LXYb5QX_MgWFEeEg.png" alt=""></span>
+          <h3>마나 엘릭서</h3>
+          <div class="price">186 메소</div>
+          <button class="btn-sm" onclick="addToCart('마나 엘릭서')">담기</button>
+        </div>
+        <!-- 6번 카드 -->
+        <div class="product-card">
+          <span class="emoji"><img src="https://i.namu.wiki/i/CP7M6t8r5dYoLV2XAeNWd9JtjOyM4NvCRvsZrAhl2t0DHWO13K564Xdly2DTrhgMJLZefd2fDu1dzU37b2yYZQ.png" alt=""></span>
+          <h3>달걀</h3>
+          <div class="price">5 메소</div>
+          <button class="btn-sm" onclick="addToCart('달걀')">담기</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="slide-btn next-btn" id="nextBtn" aria-label="다음 메뉴">&rang;</button>
+  </div>
+</section>
+
+    <!-- Interactive Quiz Banner -->
+    <section class="quiz-banner">
+      <h2>이벤트 "랜덤으로 가져가세요!"</h2>
+      <p>오늘 모험자님께 필요한 소비아이템을 무료로 드립니다!</p>
+      <button class="btn-light" onclick="startQuiz()">가져가기 →</button>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location-section" id="location">
+      <div class="map-box">
+        📍 지도 로딩 중...
+      </div>
+      <div class="store-list">
+        <h3>가까운 매장 찾기</h3>
+        <ul>
+          <li><strong>엘리니아</strong> - 메이플월드 엘리니아</li>
+          <li><strong>커닝시티</strong> - 메이플월드 커닝시티 약국</li>
+          <li><strong>플로리나비치</strong> - 메이플월드 플로리나비치</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>문의: subinge94@gmail.com</p>
+      <div class="brand-large">MAPLESTORY</div>
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // 메뉴 스크롤 이동
+    function scrollToMenu() {
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 장바구니 간단 상호작용
+    function addToCart(itemName) {
+      alert(`${itemName}이(가) 장바구니에 담겼습니다!`);
+    }
+
+    // 간단한 퀴즈 인터랙션
+    function startQuiz() {
+      const breads = ['해독제', '안약', '맛좋은 사료', '마법사의 물약'];
+      const randomBread = breads[Math.floor(Math.random() * breads.length)];
+      alert(`✨ 모험자님께 필요한 [${randomBread}] 을(를) 드려요`);
+    }
+  </script>
+</body>
+</html>

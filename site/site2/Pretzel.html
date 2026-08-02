@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pretzels - Denver's Favorite Pretzels</title>
+  <link rel="stylesheet" href="pretzel.css">
+  <link href="https://fonts.googleapis.com/earlyaccess/mplus1p.css" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Floating Pretzel Overlay Assets -->
+    <img src="img1.png" class="floating-asset float-top-right" style="border-radius: 50%; opacity: 0.9;" alt="Floating Pretzel">
+    <div class="main-container">
+      
+      <!-- HERO SECTION -->
+      <section class="hero-section">
+        <header>
+          <div class="nav-left">
+            <a href="#">Home</a>
+            <a href="#">Menu</a>
+            <a href="#">About Us</a>
+          </div>
+          <div class="brand-logo"><img src="logo.png" alt="logo"></div>
+          <div class="nav-right">
+            <a href="#">Reviews</a>
+            <a href="#">Contact Us</a>
+            <a href="#" class="login-btn">Login 🛒</a>
+          </div>
+        </header>
+
+        <div class="hero-tagline wf-mplus1p">ひと口で、笑顔になれる。.</div>
+        <h1 class="hero-title wf-mplus1p">焼きたての幸せを、毎日に。</h1>
+
+        <div class="hero-actions">
+          <button class="btn-solid wf-mplus1p" onclick="alert('Redirecting to order page!')">Order Now</button>
+          <a href="#menu" class="btn-outline wf-mplus1p">View Menu</a>
+        </div>
+
+        <div class="hero-pretzels-img">
+          <div class="hero-pretzel-item">
+            <img src="img1.png" alt="Fresh Pretzel">
+          </div>
+          <div class="hero-pretzel-item">
+            <img src="img2.png" alt="Fresh Pretzel">
+          </div>
+          <div class="hero-pretzel-item">
+            <img src="img3.png" alt="Fresh Pretzel">
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS SECTION -->
+      <section class="stats-section">
+        <div class="stat-item">
+          <div class="num">5,000+</div>
+          <div class="label">Pretzels Delivered</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">98%</div>
+          <div class="label">5-Star Reviews</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">6,300+</div>
+          <div class="label">Pretzels Baked</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">100%</div>
+          <div class="label">Hand-Rolled</div>
+        </div>
+      </section>
+
+      <!-- CATEGORY GRID -->
+      <section class="category-section" id="menu">
+        <div class="category-card">
+          <img src="pretzels1.png" alt="Original Pretzels">
+          <div class="title">Original Pretzels</div>
+        </div>
+        <div class="category-card">
+          <img src="pretzels2.png" alt="Sweet Pretzels">
+          <div class="title">Sweet Pretzels</div>
+        </div>
+        <div class="category-card">
+          <img src="pretzels3.png" alt="Pretzel Bites & Snacks">
+          <div class="title">Pretzel Bites & Snacks</div>
+        </div>
+        <div class="category-card">
+          <img src="pretzels4.png" alt="Gift Boxes & Bundles">
+          <div class="title">Gift Boxes & Bundles</div>
+        </div>
+      </section>
+
+      <!-- STORY SECTION -->
+      <section class="story-section">
+        <div class="story-content">
+          <h2 class="wf-mplus1p">私たちについて
+            <br>プレッツェルのおいしさを、<br>もっと身近に。</h2>
+          <p class="wf-mplus1p">私たちは毎日、ひとつひとつ丁寧に焼き上げています。
+<br>シンプルな素材だからこそ、焼き加減や香りにこだわり、
+<br>毎日食べても飽きない味を目指しています。</p>
+          <button class="btn-outline" style="color: var(--primary-red); border-color: var(--primary-red);" onclick="alert('準備中')">商品を見る</button>
+        </div>
+        <div class="story-image">
+          <img src="pretzels5.png" alt="Bakers in Kitchen">
+        </div>
+      </section>
+
+
+      <!-- OUR PRETZELS CAROUSEL SECTION -->
+      <section class="our-pretzels-section">
+        <div class="section-title-box">
+          <h2>Our Pretzels</h2>
+        </div>
+        <div class="product-carousel" id="productCarousel">
+
+  <div class="product-card-red">
+    <img src="img1.png" alt="プレーンプレッツェル">
+    <div class="info-row">
+      <span>プレーンプレッツェル</span>
+      <span>¥480</span>
+    </div>
+    <div class="desc">
+      外は香ばしく、中はもっちり。定番人気のプレッツェルです。
+    </div>
+    <button class="btn-add-cart" onclick="addToCart('プレーンプレッツェル')">
+      カートに追加
+    </button>
+  </div>
+
+  <div class="product-card-red">
+    <img src="img2.png" alt="シナモンシュガープレッツェル">
+    <div class="info-row">
+      <span>チョコレートプレッツェル</span>
+      <span>¥520</span>
+    </div>
+    <div class="desc">
+      濃厚なチョコレートをたっぷりコーティングした、甘く贅沢なプレッツェルです。
+    </div>
+    <button class="btn-add-cart" onclick="addToCart('シナモンシュガー')">
+      カートに追加
+    </button>
+  </div>
+
+  <div class="product-card-red">
+    <img src="img3.png" alt="チーズプレッツェル">
+    <div class="info-row">
+      <span>チーズプレッツェル</span>
+      <span>¥550</span>
+    </div>
+    <div class="desc">
+      とろけるチーズのコクと香ばしさを楽しめる一品です。
+    </div>
+    <button class="btn-add-cart" onclick="addToCart('チーズプレッツェル')">
+      カートに追加
+    </button>
+  </div>
+
+</div>
+      </section>
+
+      <!-- HOW IT'S MADE SECTION -->
+      <section class="how-it-made-section">
+        <h2 class="wf-mplus1p">どのように作られているのか<br>Pretzelsのこだわり</h2>
+        <p class="wf-mplus1p">すべてのプレッツェルは、「手づくり」と「丁寧なものづくり」という想いから始まります。
+
+私たちは大量生産を行う工場ではありません。ひとつひとつのプレッツェルを心を込めて焼き上げる、小さなベーカリーです。
+
+早朝から生地を丁寧にこね、焼きたての香ばしい香りに包まれながら、一つひとつ手作業で形を整えています。
+
+時間をかけて仕上げるのは、おいしさに妥協したくないから。
+
+ひとつひとつに想いを込めて焼き上げたプレッツェルを、ぜひお楽しみください。</p>
+      </section>
+
+      <!-- REVIEWS SECTION -->
+     <section class="reviews-section">
+  <div class="reviews-header">
+    <div class="hero-tagline wf-mplus1p" style="color: var(--text-muted);">
+      お客様のリアルな声
+    </div>
+    <h2 class="wf-mplus1p">お客様のレビュー</h2>
+    <div class="carousel-nav">
+      <button class="nav-arrow wf-mplus1p" style="border-color: var(--primary-red); color: var(--primary-red);">‹</button>
+      <button class="nav-arrow wf-mplus1p" style="border-color: var(--primary-red); color: var(--primary-red);">›</button>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <p class="wf-mplus1p">
+        想像以上にふわふわでもっちりした食感でした。
+        焼きたてのような香ばしい香りが広がり、
+        定番のソルトプレッツェルは何度でも食べたくなるおいしさです。
+      </p>
+      <div>
+        <div class="review-author wf-mplus1p">佐藤 美咲（東京都）</div>
+        <div class="quote-icon wf-mplus1p">“</div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <p class="wf-mplus1p">
+        チーズプレッツェルはチーズの風味がとても濃厚で、
+        温めるとさらにおいしくなりました。
+        家族みんなのお気に入りです。
+      </p>
+      <div>
+        <div class="review-author wf-mplus1p">田中 翔太（大阪府）</div>
+        <div class="quote-icon wf-mplus1p">“</div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <p class="wf-mplus1p">
+        甘すぎないチョコレートとプレッツェルの香ばしさが絶妙でした。
+        コーヒーとの相性も良く、また購入したいと思います。
+      </p>
+      <div>
+        <div class="review-author wf-mplus1p">鈴木 彩（神奈川県）</div>
+        <div class="quote-icon wf-mplus1p">“</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+      <!-- FAQS SECTION -->
+      <section class="faq-section">
+        <h2 class="wf-mplus1p">よくあるご質問</h2>
+        <div class="faq-sub wf-mplus1p">プレッツェルやご注文に関するよくあるご質問をご紹介しています。
+安心してお買い物をお楽しみください。</div>
+
+        <div class="faq-item active">
+          <div class="faq-question wf-mplus1p" onclick="toggleFaq(this)">
+            プレッツェルは毎日焼いていますか？
+            <span class="faq-toggle wf-mplus1p">-</span>
+          </div>
+          <div class="faq-answer wf-mplus1p">
+            はい。毎朝店内でひとつひとつ丁寧に焼き上げています。焼きたてならではの香りと食感をお楽しみください。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question wf-mplus1p" onclick="toggleFaq(this)">
+            人気の商品はどれですか？
+            <span class="faq-toggle wf-mplus1p">+</span>
+          </div>
+          <div class="faq-answer wf-mplus1p">
+           定番の「オリジナルプレッツェル」をはじめ、「チーズ」「シナモンシュガー」「チョコレート」も多くのお客様にご好評いただいています。
+           </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question wf-mplus1p" onclick="toggleFaq(this)">
+            保存方法を教えてください。
+            <span class="faq-toggle wf-mplus1p">+</span>
+          </div>
+          <div class="faq-answer wf-mplus1p">
+            当日中にお召し上がりいただくのがおすすめです。保存する場合は密閉容器に入れ、軽く温めると焼きたてのおいしさがよみがえります。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question wf-mplus1p" onclick="toggleFaq(this)">
+            ギフト用のラッピングはできますか？
+            <span class="faq-toggle wf-mplus1p">+</span>
+          </div>
+          <div class="faq-answer wf-mplus1p">
+            はい。プレゼントやお土産にぴったりなギフトラッピングをご用意しております。お気軽にスタッフまでお声がけください。
+          </div>
+        </div>
+      </section>
+
+      <!-- NEWSLETTER SECTION -->
+      <section class="newsletter-section">
+  <div class="hero-tagline">初回ご注文が10％OFF</div>
+
+  <h2 class="wf-mplus1p">最新情報を<br>いち早くお届けします</h2>
+
+  <p class="wf-mplus1p">
+    焼きたてプレッツェルの新商品や期間限定メニュー、
+    お得なキャンペーン情報をメールでお届けします。
+    ぜひメールマガジンにご登録ください。
+  </p>
+
+  <div class="newsletter-form">
+    <input type="email" placeholder="メールアドレスを入力">
+    <button onclick="alert('ご登録ありがとうございます！')">
+      登録する
+    </button>
+  </div>
+</section>
+
+      <!-- FOOTER -->
+      <footer>
+        <div class="footer-links">
+          <div>
+            <h4>Ozzie's Pretzels</h4>
+            <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Small batch, hand-rolled Denver-made. Bringing warmth to your door—one pretzel at a time.</p>
+          </div>
+          <div class="footer-col">
+            <h4>About</h4>
+            <ul>
+              <li><a href="#">Our Story</a></li>
+              <li><a href="#">How It's Made</a></li>
+              <li><a href="#">Ingredients</a></li>
+              <li><a href="#">Meet the Team</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="#">All Pretzels</a></li>
+              <li><a href="#">Gift Boxes</a></li>
+              <li><a href="#">Sweet & Savory</a></li>
+              <li><a href="#">Build Your Box</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Help</h4>
+            <ul>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Shipping Info</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">Return Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Follow us</h4>
+            <ul>
+              <li><a href="#">Instagram</a></li>
+              <li><a href="#">TikTok</a></li>
+              <li><a href="#">Facebook</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-giant-logo"><img src="logo2.png" alt="logo"></div>
+
+        <div class="footer-bottom">
+          <div>© 2026 Ozzie's Pretzels</div>
+          <div>Terms & Conditions • Privacy Policy</div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    // FAQ Accordion Toggle
+    function toggleFaq(element) {
+      const item = element.parentElement;
+      const isActive = item.classList.contains('active');
+      
+      // Close all active items
+      document.querySelectorAll('.faq-item').forEach(el => {
+        el.classList.remove('active');
+        el.querySelector('.faq-toggle').textContent = '+';
+      });
+
+      if (!isActive) {
+        item.classList.add('active');
+        item.querySelector('.faq-toggle').textContent = '-';
+      }
+    }
+
+    // Add to Cart Interactive Alert
+    function addToCart(name) {
+      alert(`${name} has been added to your cart!`);
+    }
+
+    // Carousel Dummy Scroll
+    function scrollCarousel(direction) {
+      const carousel = document.getElementById('productCarousel');
+      carousel.scrollBy({ left: direction * 200, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
